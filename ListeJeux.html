@@ -11,21 +11,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MINI GAMES</title>
-<meta name="description" content="Les mini jeux de Lady Cherri — jouables direct dans le navigateur.">
+<meta name="description" content="Les mini jeux de Noël de Lady Cherri — jouables direct dans le navigateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blush:   #fbe6ef;
-    --blush-2: #f6d9e8;
-    --pink:    #ff6fa0;
-    --pink-deep:#ef4b85;
-    --wine:    #6f1f42;
-    --ink:     #2c1a24;
-    --lilac:   #b6a1de;
-    --cream:   #fff8fb;
-    --line:    #3a2230;
+    --blush:   #e8f4ec;   /* neige verte pâle */
+    --blush-2: #d3ebdb;
+    --pink:    #d62839;   /* rouge Noël */
+    --pink-deep:#a8182a;
+    --wine:    #0f5132;   /* vert sapin */
+    --ink:     #1a2a20;
+    --lilac:   #e0b13a;   /* or */
+    --cream:   #fbfffc;
+    --line:    #1f3a2b;
+
+    --pumpkin:   #d62839;
+    --pumpkin-d: #a8182a;
+    --panel:     #12372a;
+    --panel-2:   #0b251b;
+    --moon:      #fff6dc;
 
     --display: 'Silkscreen', monospace;
     --body:    'Quicksand', sans-serif;
@@ -39,8 +45,8 @@
     margin:0;
     min-height:100vh;
     background:
-      radial-gradient(circle at 15% 8%, rgba(255,255,255,.55), transparent 40%),
-      radial-gradient(circle at 88% 82%, rgba(182,161,222,.25), transparent 45%),
+      radial-gradient(circle at 15% 8%, rgba(255,255,255,.7), transparent 40%),
+      radial-gradient(circle at 88% 82%, rgba(214,40,57,.18), transparent 45%),
       repeating-linear-gradient(0deg, rgba(255,255,255,.35) 0px, rgba(255,255,255,.35) 1px, transparent 1px, transparent 26px),
       repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0px, rgba(255,255,255,.35) 1px, transparent 1px, transparent 26px),
       linear-gradient(160deg, var(--blush) 0%, var(--blush-2) 100%);
@@ -54,7 +60,7 @@
     content:"";
     position:fixed; inset:0;
     pointer-events:none;
-    background:repeating-linear-gradient(0deg, rgba(111,31,66,.035) 0px, rgba(111,31,66,.035) 1px, transparent 1px, transparent 3px);
+    background:repeating-linear-gradient(0deg, rgba(15,81,50,.035) 0px, rgba(15,81,50,.035) 1px, transparent 1px, transparent 3px);
     z-index:50;
   }
 
@@ -65,14 +71,14 @@
     position:absolute;
     font-size:22px;
     color:var(--pink);
-    opacity:.35;
+    opacity:.4;
     animation:drift 14s ease-in-out infinite;
-    filter:drop-shadow(0 0 6px rgba(255,111,160,.4));
+    filter:drop-shadow(0 0 6px rgba(214,40,57,.35));
   }
-  .floaters span:nth-child(1){ top:8%;  left:6%;  animation-delay:0s;   font-size:16px; }
+  .floaters span:nth-child(1){ top:8%;  left:6%;  animation-delay:0s;   font-size:16px; color:#fff; filter:drop-shadow(0 0 4px rgba(15,81,50,.5)); opacity:.8; }
   .floaters span:nth-child(2){ top:60%; left:3%;  animation-delay:3s;   font-size:26px; color:var(--lilac); }
-  .floaters span:nth-child(3){ top:20%; right:7%; animation-delay:1.5s; font-size:20px; }
-  .floaters span:nth-child(4){ top:78%; right:10%;animation-delay:5s;   font-size:14px; color:var(--lilac); }
+  .floaters span:nth-child(3){ top:20%; right:7%; animation-delay:1.5s; font-size:20px; color:var(--wine); }
+  .floaters span:nth-child(4){ top:78%; right:10%;animation-delay:5s;   font-size:14px; color:#fff; filter:drop-shadow(0 0 4px rgba(15,81,50,.5)); opacity:.8; }
   @keyframes drift{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-22px) rotate(8deg); } }
   @media (prefers-reduced-motion: reduce){ .floaters span{ animation:none; } }
 
@@ -90,7 +96,7 @@
   .window{
     background:var(--cream);
     border:3px solid var(--line);
-    box-shadow: 6px 6px 0 rgba(111,31,66,.18);
+    box-shadow: 6px 6px 0 rgba(15,81,50,.2);
     opacity:0;
     transform:translateY(14px);
     animation:rise .6s ease forwards;
@@ -101,8 +107,8 @@
   @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
 
   .titlebar{
-    background:linear-gradient(90deg, var(--pink) 0%, var(--pink-deep) 100%);
-    color:#fff8fb;
+    background:repeating-linear-gradient(45deg, var(--pink) 0 14px, #fff 14px 20px, var(--wine) 20px 34px, #fff 34px 40px);
+    color:#fff;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -112,8 +118,12 @@
     letter-spacing:.06em;
     border-bottom:3px solid var(--line);
   }
-  .titlebar .name{ display:flex; align-items:center; gap:7px; }
-  .titlebar .name::before{ content:"❀"; font-size:11px; }
+  .titlebar .name{
+    display:flex; align-items:center; gap:7px;
+    background:var(--pink-deep); padding:2px 8px;
+    border:2px solid var(--line);
+  }
+  .titlebar .name::before{ content:"❄"; font-size:11px; }
   .titlebar .btns{ display:flex; gap:5px; }
   .titlebar .btns span{
     width:14px; height:14px;
@@ -140,9 +150,9 @@
   h1.pagetitle{
     font-family:var(--display);
     font-size:clamp(26px, 6vw, 38px);
-    color:var(--wine);
+    color:var(--pink-deep);
     margin:0 0 8px;
-    text-shadow:2px 2px 0 rgba(255,111,160,.35);
+    text-shadow:2px 2px 0 rgba(224,177,58,.55);
   }
   .lede{
     font-size:15.5px;
@@ -155,7 +165,7 @@
   .ad-slot{
     border:2px dashed var(--line);
     background:rgba(255,255,255,.5);
-    color:#8a6a78;
+    color:#4f6b5c;
     font-family:var(--mono);
     font-size:11px;
     text-align:center;
@@ -176,13 +186,13 @@
     color:var(--ink);
     background:#fff;
     border:2px solid var(--line);
-    box-shadow:3px 3px 0 rgba(111,31,66,.14);
+    box-shadow:3px 3px 0 rgba(15,81,50,.16);
     transition:transform .15s ease, box-shadow .15s ease;
     overflow:hidden;
   }
   .gamecard:not(.soon):hover{
     transform:translate(-2px,-2px);
-    box-shadow:5px 5px 0 rgba(111,31,66,.22);
+    box-shadow:5px 5px 0 rgba(214,40,57,.3);
   }
 
   .gamecard .thumb{
@@ -191,11 +201,11 @@
     align-items:center;
     justify-content:center;
     font-size:52px;
-    background: linear-gradient(160deg, #241a3d, #0e0a1c);
+    background: linear-gradient(160deg, #14563a, #0a2a1d);
     border-bottom:2px solid var(--line);
   }
   .gamecard.soon .thumb{
-    background: repeating-linear-gradient(135deg, #efe4ec, #efe4ec 10px, #f6ecf2 10px, #f6ecf2 20px);
+    background: repeating-linear-gradient(135deg, #e4efe8, #e4efe8 10px, #eff6f1 10px, #eff6f1 20px);
     color: var(--lilac);
     font-size:34px;
   }
@@ -210,7 +220,7 @@
   .gamecard .sub{
     font-family:var(--mono);
     font-size:11px;
-    color:#7a5f6d;
+    color:#4f6b5c;
     display:block;
   }
   .gamecard .tag{
@@ -221,27 +231,27 @@
     letter-spacing:.05em;
     padding:3px 8px;
     border:1px solid var(--line);
-    color:var(--wine);
-    background:var(--blush);
+    color:#fff;
+    background:var(--pink);
   }
-  .gamecard.soon .tag{ color:#8a6a78; background:#efe4ec; }
+  .gamecard.soon .tag{ color:#4f6b5c; background:#e4efe8; }
   .gamecard.soon{ cursor:default; opacity:.85; }
 
   footer{
     text-align:center;
     font-family:var(--mono);
     font-size:11px;
-    color:#8a6a78;
+    color:#4f6b5c;
     padding-top:6px;
   }
-  footer .heart{ color:var(--pink-deep); }
+  footer .heart{ color:var(--pink); }
 
   @media (max-width:560px){
     .window-body{ padding:20px 18px; }
   }
 
   a:focus-visible, .gamecard:focus-visible{
-    outline:3px solid var(--wine);
+    outline:3px solid var(--pink);
     outline-offset:2px;
   }
 </style>
@@ -250,19 +260,19 @@
 <body>
 
   <div class="floaters" aria-hidden="true">
-    <span>♡</span><span>✧</span><span>♡</span><span>✦</span>
+    <span>❄</span><span>✦</span><span>❅</span><span>❆</span>
   </div>
 
   <main>
 
     <header class="window">
       <div class="titlebar">
-        <span class="name">ARCADE.EXE</span>
+        <span class="name">XMAS-ARCADE.EXE</span>
         <span class="btns"><span>_</span><span>□</span><span>×</span></span>
       </div>
       <div class="window-body">
         <a class="back-link" href="./index.html">← back to home</a>
-        <h1 class="pagetitle">Mini Games</h1>
+        <h1 class="pagetitle">🎄 Mini Games</h1>
       </div>
     </header>
 
@@ -280,26 +290,26 @@
 
     <section class="window">
       <div class="titlebar">
-        <span class="name">games-library.dir</span>
+        <span class="name">xmas-games.dir</span>
         <span class="btns"><span>_</span><span>□</span><span>×</span></span>
       </div>
       <div class="window-body">
         <div class="game-grid">
 
           <a class="gamecard" href="./Bonbons.html">
-            <div class="thumb">🎃</div>
+            <div class="thumb">🍬</div>
             <div class="info">
-            <span class="label">Trick-or-Treat Hunt</span>
-            <span class="sub">catch the candy, avoid the ghosts</span>
+            <span class="label">Candy Cane Hunt</span>
+            <span class="sub">catch the sweets, avoid the grinches</span>
             <span class="tag">play →</span>
             </div>
           </a>
             
            <a class="gamecard" href="./Ghosts.html">
-            <div class="thumb">👻</div>
+            <div class="thumb">🧝</div>
             <div class="info">
-              <span class="label">Whack the ghost</span>
-              <span class="sub">whack-a-ghost, 30s chrono</span>
+              <span class="label">Whack the elf</span>
+              <span class="sub">whack-an-elf, 30s chrono</span>
               <span class="tag">play →</span>
             </div>
           </a>
@@ -307,26 +317,26 @@
           <a class="gamecard" href="./CatRun.html">
             <div class="thumb">🐈‍⬛</div>
             <div class="info">
-              <span class="label">Spooky Cat Run</span>
-              <span class="sub">jump over the tombstones</span>
+              <span class="label">Santa Cat Run</span>
+              <span class="sub">jump over the snowmen</span>
               <span class="tag">play →</span>
             </div>
           </a>
 
           <a class="gamecard" href="./Memory.html">
-            <div class="thumb">🃏</div>
+            <div class="thumb">🎁</div>
             <div class="info">
-              <span class="label">Spooky Match</span>
+              <span class="label">Christmas Match</span>
               <span class="sub">find all the matching pairs</span>
               <span class="tag">play →</span>
             </div>
           </a> 
         
           <a class="gamecard" href="./Quiz.html">
-            <div class="thumb">🔮</div>
+            <div class="thumb">⭐</div>
             <div class="info">
-              <span class="label">Which Halloween Character Are You?</span>
-              <span class="sub">8 questions, 6 spooky results</span>
+              <span class="label">Which Christmas Character Are You?</span>
+              <span class="sub">8 questions, 6 festive results</span>
               <span class="tag">take the quiz →</span>
             </div>
           </a>  
@@ -347,7 +357,7 @@
 </script>
 
     <footer>
-      made with <span class="heart">♡</span> by lady cherri
+      made with <span class="heart">♥</span> by lady cherri · happy holidays 🎅
     </footer>
 
   </main>
@@ -358,7 +368,7 @@
     display:flex; align-items:flex-end;
     transition:transform .3s ease;
     font-family:var(--mono,'Space Mono',monospace);
-    color:var(--ink,#e9e2f2);
+    color:var(--moon,#fff6dc);
   }
   #jb.closed{ transform:translateX(250px); } 
   @media (prefers-reduced-motion: reduce){ #jb{ transition:none; } }
@@ -367,10 +377,10 @@
   #jbTab{
     width:30px; height:72px; padding:0; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-    background:linear-gradient(180deg,var(--pumpkin,#ff7a1a),var(--pumpkin-d,#d9560f));
-    color:#1a0f00; font:inherit; font-weight:700;
-    border:3px solid var(--line,#05030a); border-right:none;
-    box-shadow:-3px 3px 0 rgba(0,0,0,.4);
+    background:linear-gradient(180deg,var(--pumpkin,#d62839),var(--pumpkin-d,#a8182a));
+    color:#fff; font:inherit; font-weight:700;
+    border:3px solid var(--line,#1f3a2b); border-right:none;
+    box-shadow:-3px 3px 0 rgba(0,0,0,.3);
   }
   #jbTab:hover{ filter:brightness(1.1); }
   #jbTab .ic{ font-size:15px; line-height:1; }
@@ -379,25 +389,25 @@
   /* le panneau */
   #jbPanel{
     width:250px;
-    background:var(--panel,#1f1733);
-    border:3px solid var(--line,#05030a);
-    box-shadow:5px 5px 0 rgba(0,0,0,.4);
+    background:var(--panel,#12372a);
+    border:3px solid var(--line,#1f3a2b);
+    box-shadow:5px 5px 0 rgba(0,0,0,.3);
   }
   #jbPanel .jb-bar{
-    background:linear-gradient(90deg,var(--pumpkin,#ff7a1a),var(--pumpkin-d,#d9560f));
-    color:#1a0f00; font-size:11px; font-weight:700; letter-spacing:.06em;
-    padding:4px 8px; border-bottom:3px solid var(--line,#05030a);
+    background:linear-gradient(90deg,var(--pumpkin,#d62839),var(--pumpkin-d,#a8182a));
+    color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em;
+    padding:4px 8px; border-bottom:3px solid var(--line,#1f3a2b);
   }
   #jbPanel .jb-body{ padding:8px 10px; display:flex; flex-direction:column; gap:8px; }
-  #jbPanel .jb-title{ font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--moon,#f4ead0); }
+  #jbPanel .jb-title{ font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--moon,#fff6dc); }
   #jbPanel .jb-row{ display:flex; align-items:center; gap:6px; }
   #jbPanel button{
     font:inherit; font-size:13px; line-height:1; cursor:pointer;
-    background:var(--panel-2,#140e24); color:var(--moon,#f4ead0);
-    border:2px solid var(--line,#05030a); padding:5px 8px;
+    background:var(--panel-2,#0b251b); color:var(--moon,#fff6dc);
+    border:2px solid var(--line,#1f3a2b); padding:5px 8px;
   }
-  #jbPanel button:hover{ background:var(--pumpkin,#ff7a1a); color:#1a0f00; }
-  #jbPanel input[type=range]{ flex:1; min-width:0; accent-color:var(--pumpkin,#ff7a1a); }
+  #jbPanel button:hover{ background:var(--lilac,#e0b13a); color:#2a1d00; }
+  #jbPanel input[type=range]{ flex:1; min-width:0; accent-color:var(--lilac,#e0b13a); }
 </style>
 
 <div id="jb" aria-label="Jukebox">
