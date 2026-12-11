@@ -405,9 +405,9 @@
     </header>
 
     <!-- ==================== AD ZONE #1 ====================
-         Replace with your AdSense code. -->
+         Replace with your AdSense code.  
     <div class="ad-slot">ad space (728×90)</div>
-    <!-- ===================================================== -->
+    ===================================================== -->
 
     <section class="window quiz-window">
       <div class="titlebar">
@@ -422,7 +422,7 @@
             <div class="big">🔮</div>
             <h2>Ready to find out?</h2>
             <p>No wrong answers. Just pick whatever feels the most you. It takes about a minute.</p>
-            <button class="play-btn" id="startBtn">🎃 Start the quiz</button>
+            <button class="play-btn" id="startBtn">Start the quiz</button>
           </div>
         </div>
 
@@ -430,7 +430,7 @@
         <div class="view" id="viewQuestion">
           <div class="progress">
             <div class="bar"><div class="fill" id="progressFill"></div></div>
-            <span class="count" id="progressCount">1 / 8</span>
+            <span class="count" id="progressCount">1 / 7</span>
           </div>
           <h2 class="question" id="questionText"></h2>
           <div class="answers" id="answers"></div>
@@ -457,9 +457,9 @@
     </section>
 
     <!-- ==================== AD ZONE #2 ====================
-         Replace with your AdSense code. -->
+         Replace with your AdSense code.  
     <div class="ad-slot" style="max-width:300px; margin:0 auto;">ad space (300×250)</div>
-    <!-- ===================================================== -->
+    ===================================================== -->
 
     <footer>
       made with <span class="gold-ic">⭐</span> by lady cherri
@@ -475,34 +475,28 @@
   // ------------------------------------------------------------
   const CHARACTERS = {
     santa: {
-      emoji: '🎅', name: 'Santa Claus',
+      emoji: '🎀🎄𐂂', name: 'Becky',
       desc: "Generous, warm and always thinking of others first. People trust you to show up exactly when they need you, and you somehow remember everyone's wishlist.",
-      traits: ['generous', 'warm', 'dependable']
     },
     elf: {
-      emoji: '🧝', name: 'The Elf',
+      emoji: '🧣🧸𐂂', name: 'Joel',
       desc: "Hardworking, cheerful and a little bit of a perfectionist. You're the one who actually gets things done while everyone else is still making plans.",
-      traits: ['organized', 'cheerful', 'detail-oriented']
     },
     reindeer: {
-      emoji: '🦌', name: 'The Reindeer',
-      desc: "Loyal, energetic and always ready to go. You're the one your friends call when they need someone to show up, rain or snow.",
-      traits: ['loyal', 'energetic', 'adventurous']
+      emoji: '☕︎𖢔𐂂꙳', name: 'Murryah',
+      desc: "Loyal, direct and leader-like. You're the person people rely on, because you are honest.", 
     },
     snowman: {
-      emoji: '⛄', name: 'The Snowman',
+      emoji: '⛄', name: 'Shaylah',
       desc: "Easygoing, friendly and weirdly good at making people smile without even trying. You're simple, honest, and everyone just likes having you around.",
-      traits: ['friendly', 'easygoing', 'wholesome']
     },
     gingerbread: {
-      emoji: '🍪', name: 'The Gingerbread Cookie',
-      desc: "Sweet, a little mischievous and full of personality. You might look soft on the outside, but you can absolutely hold your own.",
-      traits: ['sweet', 'playful', 'bold']
+      emoji: '🍪', name: 'Barbara',
+      desc: "Sweet, a little mischievous and full of personality. Soft on the outside, you always bring a bit of whimsy.",
     },
     grinch: {
-      emoji: '👺', name: 'The Grinch',
+      emoji: '🧝👺', name: 'Elf',
       desc: "Independent, sharp-witted and secretly a softie underneath it all. You pretend the holidays annoy you, but you're the first one who shows up when it matters.",
-      traits: ['witty', 'independent', 'secretly soft']
     }
   };
 
@@ -511,52 +505,46 @@
   // ------------------------------------------------------------
   const QUESTIONS = [
     { q: "What's your perfect Christmas Eve?", a: [
-      ["Delivering gifts to everyone I love", "santa"],
-      ["Wrapping the last presents at the workshop", "elf"],
-      ["A snowy race under the stars", "reindeer"],
-      ["Sitting outside, watching the snow fall", "snowman"]
+      ["Delivering gifts to everyone I love", "Becky"],
+      ["Wrapping the last presents at the workshop", "Joel"],
+      ["A snowy race under the stars", "Murryah"],
+      ["Sitting outside, watching the snow fall", "Shaylah"]
     ]},
     { q: "Pick a holiday outfit:", a: [
-      ["A big red coat and a soft white beard", "santa"],
-      ["Striped socks and a pointy hat with a bell", "elf"],
-      ["A shiny red nose, just in case", "reindeer"],
-      ["Icing and candy buttons", "gingerbread"]
+      ["A big red coat and a fashionnable coat", "Murryah"],
+      ["Striped socks and a pointy hat with a bell", "Elf"],
+      ["A shiny red nose, just in case", "Becky"],
+      ["Icing and candy buttons", "Barbara"]
     ]},
     { q: "Your friends would describe you as...", a: [
-      ["Warm and dependable", "santa"],
-      ["A little grumpy but secretly caring", "grinch"],
-      ["Organized and a perfectionist", "elf"],
-      ["Sweet with a bold personality", "gingerbread"]
+      ["Warm and dependable", "Becky"],
+      ["A little grumpy but secretly caring", "Elf"],
+      ["Organized and a perfectionist", "Joel"],
+      ["Sweet with a bold personality", "Barbara"]
     ]},
     { q: "Favorite Christmas snack?", a: [
-      ["Milk and cookies, obviously", "santa"],
-      ["Gingerbread, fresh out of the oven", "gingerbread"],
-      ["Hot cocoa by the fire", "snowman"],
-      ["Whatever's left on the sleigh", "reindeer"]
+      ["Milk and cookies", "Becky"],
+      ["Gingerbread, fresh out of the oven", "Barbara"],
+      ["Hot cocoa by the fire", "Shaylah"],
+      ["Whatever's left on the sleigh", "Murryah"]
     ]},
     { q: "Where would you spend the holidays?", a: [
-      ["The North Pole workshop", "elf"],
-      ["Up on a snowy rooftop", "reindeer"],
-      ["In the front yard, built out of snow", "snowman"],
-      ["Avoiding the neighborhood lights, mostly", "grinch"]
+      ["The North Pole workshop", "Joel"],
+      ["Up on a snowy rooftop", "Murryah"],
+      ["In the front yard, built out of snow", "Shaylah"],
+      ["Avoiding the neighborhood lights, mostly", "Elf"]
     ]},
     { q: "How do you handle holiday chaos?", a: [
-      ["I make a list and check it twice", "elf"],
-      ["I stay calm, I've done this for centuries", "santa"],
-      ["I just melt into the background", "snowman"],
-      ["I complain loudly, then help anyway", "grinch"]
+      ["I make a list and check it twice", "Joel"],
+      ["I stay calm, I've done this for centuries", "Becky"],
+      ["I just melt into the background", "Shaylah"],
+      ["I complain loudly, then help anyway", "Murryah"]
     ]},
     { q: "Pick a festive sound:", a: [
-      ["Sleigh bells in the distance", "reindeer"],
-      ["A cheerful 'ho ho ho'", "santa"],
-      ["Crunchy snow underfoot", "snowman"],
-      ["A snarky comment from the sidelines", "grinch"]
-    ]},
-    { q: "What's your holiday superpower?", a: [
-      ["Flying through the night sky", "reindeer"],
-      ["Making anything with my hands", "elf"],
-      ["Melting even the coldest heart", "gingerbread"],
-      ["Knowing exactly what everyone needs", "santa"]
+      ["Sleigh bells in the distance", "Murryah"],
+      ["Ps2 Video Game", "Joel"],
+      ["Crunchy snow underfoot", "Shaylah"],
+      ["A snarky comment from the sidelines", "Elf"]
     ]}
   ];
 
