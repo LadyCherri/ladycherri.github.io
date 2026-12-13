@@ -469,36 +469,39 @@
 
 <script>
 (function(){
-
-  // ------------------------------------------------------------
-  // Characters. Each answer below points to one of these ids.
-  // ------------------------------------------------------------
-  const CHARACTERS = {
-    santa: {
-      emoji: '🎀🎄𐂂', name: 'Becky',
-      desc: "Generous, warm and always thinking of others first. People trust you to show up exactly when they need you, and you somehow remember everyone's wishlist.",
-    },
-    elf: {
-      emoji: '🧣🧸𐂂', name: 'Joel',
-      desc: "Hardworking, cheerful and a little bit of a perfectionist. You're the one who actually gets things done while everyone else is still making plans.",
-    },
-    reindeer: {
-      emoji: '☕︎𖢔𐂂꙳', name: 'Murryah',
-      desc: "Loyal, direct and leader-like. You're the person people rely on, because you are honest.", 
-    },
-    snowman: {
-      emoji: '⛄', name: 'Shaylah',
-      desc: "Easygoing, friendly and weirdly good at making people smile without even trying. You're simple, honest, and everyone just likes having you around.",
-    },
-    gingerbread: {
-      emoji: '🍪', name: 'Barbara',
-      desc: "Sweet, a little mischievous and full of personality. Soft on the outside, you always bring a bit of whimsy.",
-    },
-    grinch: {
-      emoji: '🧝👺', name: 'Elf',
-      desc: "Independent, sharp-witted and secretly a softie underneath it all. You pretend the holidays annoy you, but you're the first one who shows up when it matters.",
-    }
-  };
+  
+const CHARACTERS = {
+  Becky: {
+    emoji: '🎀🎄𐂂', name: 'Becky',
+    desc: "Generous, warm and always thinking of others first. People trust you to show up exactly when they need you, and you somehow remember everyone's wishlist.",
+    traits: ['generous', 'warm', 'dependable']
+  },
+  Joel: {
+    emoji: '🧣🧸𐂂', name: 'Joel',
+    desc: "Hardworking, cheerful and a little bit of a perfectionist. You're the one who actually gets things done while everyone else is still making plans.",
+    traits: ['hardworking', 'cheerful', 'perfectionist']
+  },
+  Murryah: {
+    emoji: '☕︎𖢔𐂂꙳', name: 'Murryah',
+    desc: "Loyal, direct and leader-like. You're the person people rely on, because you are honest.",
+    traits: ['loyal', 'direct', 'leader']
+  },
+  Shaylah: {
+    emoji: '⛄', name: 'Shaylah',
+    desc: "Easygoing, friendly and weirdly good at making people smile without even trying. You're simple, honest, and everyone just likes having you around.",
+    traits: ['easygoing', 'friendly', 'honest']
+  },
+  Barbara: {
+    emoji: '🍪', name: 'Barbara',
+    desc: "Sweet, a little mischievous and full of personality. Soft on the outside, you always bring a bit of whimsy.",
+    traits: ['sweet', 'mischievous', 'whimsical']
+  },
+  Elf: {
+    emoji: '🧝👺', name: 'Elf',
+    desc: "Independent, sharp-witted and secretly a softie underneath it all. You pretend the holidays annoy you, but you're the first one who shows up when it matters.",
+    traits: ['independent', 'sharp-witted', 'secret softie']
+  }
+};
 
   // ------------------------------------------------------------
   // Questions. Each answer: [text, characterId]
